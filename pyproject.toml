@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prompt-refinement"
+version = "0.1.0"
+description = "Modular prompt refinement (conversational prompt optimization) service extracted from the DIA project."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "pydantic>=2.0",
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+  "openai>=1.10.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "httpx", "ruff"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["prompt_refinement*"]
+
